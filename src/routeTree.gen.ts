@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as PqrsRouteImport } from './routes/pqrs'
 import { Route as QuienesSomosRouteImport } from './routes/quienes-somos'
+import { Route as SarlaftPteeRouteImport } from './routes/sarlaft-ptee'
 import { Route as SarlaftSicofRouteImport } from './routes/sarlaft-sicof'
 import { Route as ServiciosRouteImport } from './routes/servicios'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -36,6 +37,11 @@ const PqrsRoute = PqrsRouteImport.update({
 const QuienesSomosRoute = QuienesSomosRouteImport.update({
   id: '/quienes-somos',
   path: '/quienes-somos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SarlaftPteeRoute = SarlaftPteeRouteImport.update({
+  id: '/sarlaft-ptee',
+  path: '/sarlaft-ptee',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SarlaftSicofRoute = SarlaftSicofRouteImport.update({
@@ -64,6 +70,7 @@ export interface FileRoutesByFullPath {
   '/contacto': typeof ContactoRoute
   '/pqrs': typeof PqrsRoute
   '/quienes-somos': typeof QuienesSomosRoute
+  '/sarlaft-ptee': typeof SarlaftPteeRoute
   '/sarlaft-sicof': typeof SarlaftSicofRoute
   '/servicios': typeof ServiciosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -74,6 +81,7 @@ export interface FileRoutesByTo {
   '/contacto': typeof ContactoRoute
   '/pqrs': typeof PqrsRoute
   '/quienes-somos': typeof QuienesSomosRoute
+  '/sarlaft-ptee': typeof SarlaftPteeRoute
   '/sarlaft-sicof': typeof SarlaftSicofRoute
   '/servicios': typeof ServiciosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -85,6 +93,7 @@ export interface FileRoutesById {
   '/contacto': typeof ContactoRoute
   '/pqrs': typeof PqrsRoute
   '/quienes-somos': typeof QuienesSomosRoute
+  '/sarlaft-ptee': typeof SarlaftPteeRoute
   '/sarlaft-sicof': typeof SarlaftSicofRoute
   '/servicios': typeof ServiciosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -97,6 +106,7 @@ export interface FileRouteTypes {
     | '/contacto'
     | '/pqrs'
     | '/quienes-somos'
+    | '/sarlaft-ptee'
     | '/sarlaft-sicof'
     | '/servicios'
     | '/sitemap.xml'
@@ -107,6 +117,7 @@ export interface FileRouteTypes {
     | '/contacto'
     | '/pqrs'
     | '/quienes-somos'
+    | '/sarlaft-ptee'
     | '/sarlaft-sicof'
     | '/servicios'
     | '/sitemap.xml'
@@ -117,6 +128,7 @@ export interface FileRouteTypes {
     | '/contacto'
     | '/pqrs'
     | '/quienes-somos'
+    | '/sarlaft-ptee'
     | '/sarlaft-sicof'
     | '/servicios'
     | '/sitemap.xml'
@@ -128,6 +140,7 @@ export interface RootRouteChildren {
   ContactoRoute: typeof ContactoRoute
   PqrsRoute: typeof PqrsRoute
   QuienesSomosRoute: typeof QuienesSomosRoute
+  SarlaftPteeRoute: typeof SarlaftPteeRoute
   SarlaftSicofRoute: typeof SarlaftSicofRoute
   ServiciosRoute: typeof ServiciosRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -162,6 +175,13 @@ declare module '@tanstack/react-router' {
       path: '/quienes-somos'
       fullPath: '/quienes-somos'
       preLoaderRoute: typeof QuienesSomosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sarlaft-ptee': {
+      id: '/sarlaft-ptee'
+      path: '/sarlaft-ptee'
+      fullPath: '/sarlaft-ptee'
+      preLoaderRoute: typeof SarlaftPteeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sarlaft-sicof': {
@@ -200,6 +220,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactoRoute: ContactoRoute,
   PqrsRoute: PqrsRoute,
   QuienesSomosRoute: QuienesSomosRoute,
+  SarlaftPteeRoute: SarlaftPteeRoute,
   SarlaftSicofRoute: SarlaftSicofRoute,
   ServiciosRoute: ServiciosRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

@@ -7,7 +7,7 @@ const links = [
   { to: "/", label: "INICIO" },
   { to: "/quienes-somos", label: "QUIÉNES SOMOS" },
   { to: "/servicios", label: "SERVICIOS" },
-  { to: "/sarlaft-sicof", label: "SARLAFT-SICOF" },
+  { to: "/sarlaft-ptee", label: "SARLAFT y PTEE" },
   { to: "/pqrs", label: "PQRS" },
   { to: "/contacto", label: "CONTACTO" },
 ];
